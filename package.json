@@ -1,0 +1,15 @@
+{
+  "name": "3d-calculator",
+  "version": "1.0.0",
+  "description": "3D Calculator with Three.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["calculator", "3d", "threejs"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

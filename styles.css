@@ -6,7 +6,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -26,32 +26,77 @@ body {
 .calculator {
     position: relative;
     z-index: 1;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     transform-style: preserve-3d;
     animation: float 3s ease-in-out infinite;
+    max-width: 450px;
+    width: 100%;
 }
 
 @keyframes float {
     0%, 100% { transform: translateY(0px) rotateX(0deg); }
-    50% { transform: translateY(-10px) rotateX(2deg); }
+    50% { transform: translateY(-15px) rotateX(2deg); }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mode-toggle {
+    background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.mode-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
 }
 
 .display-container {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.4);
     border-radius: 15px;
     padding: 20px;
     margin-bottom: 20px;
-    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.expression {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    text-align: right;
+    min-height: 20px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
 }
 
 .display {
     color: #fff;
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     text-align: right;
     min-height: 60px;
     display: flex;
@@ -59,6 +104,23 @@ body {
     justify-content: flex-end;
     word-wrap: break-word;
     word-break: break-all;
+    font-weight: 300;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.scientific-panel {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-bottom 0.4s ease;
+}
+
+.scientific-panel.active {
+    max-height: 300px;
+    margin-bottom: 15px;
 }
 
 .buttons {
@@ -68,8 +130,8 @@ body {
 }
 
 .btn {
-    padding: 25px;
-    font-size: 1.5rem;
+    padding: 22px;
+    font-size: 1.4rem;
     border: none;
     border-radius: 12px;
     cursor: pointer;
@@ -77,11 +139,12 @@ body {
     font-weight: 600;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transform-style: preserve-3d;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .btn:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
 .btn:active {
@@ -90,23 +153,30 @@ body {
 }
 
 .btn.number {
-    background: linear-gradient(145deg, #ffffff, #e6e6e6);
-    color: #333;
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    color: #1a1a1a;
 }
 
 .btn.operator {
-    background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+    background: linear-gradient(145deg, #f59e0b, #d97706);
     color: white;
 }
 
 .btn.function {
-    background: linear-gradient(145deg, #4ecdc4, #44a39a);
+    background: linear-gradient(145deg, #06b6d4, #0891b2);
     color: white;
 }
 
 .btn.equals {
-    background: linear-gradient(145deg, #51cf66, #40c057);
+    background: linear-gradient(145deg, #10b981, #059669);
     color: white;
+}
+
+.btn.scientific {
+    background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+    color: white;
+    padding: 15px;
+    font-size: 1rem;
 }
 
 @media (max-width: 480px) {
@@ -115,13 +185,27 @@ body {
         margin: 10px;
     }
     
+    .header h2 {
+        font-size: 1.2rem;
+    }
+    
     .display {
         font-size: 2rem;
         min-height: 50px;
     }
     
     .btn {
-        padding: 20px;
-        font-size: 1.2rem;
+        padding: 18px;
+        font-size: 1.1rem;
+    }
+    
+    .btn.scientific {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+    
+    .scientific-panel {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
     }
 }

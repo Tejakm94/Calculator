@@ -1,6 +1,8 @@
 let currentInput = '0';
 let operator = null;
 let previousInput = null;
+let expression = '';
+let scientificMode = false;
 
 // Three.js Scene Setup
 const scene = new THREE.Scene();
@@ -73,12 +75,27 @@ window.addEventListener('resize', () => {
 // Calculator Functions
 function updateDisplay() {
     document.getElementById('display').textContent = currentInput;
+    document.getElementById('expression').textContent = expression;
+}
+
+function toggleMode() {
+    scientificMode = !scientificMode;
+    const panel = document.getElementById('scientificPanel');
+    const btn = document.getElementById('modeBtn');
+    
+    if (scientificMode) {
+        panel.classList.add('active');
+        btn.textContent = 'Basic';
+    } else {
+        panel.classList.remove('active');
+        btn.textContent = 'Scientific';
+    }
 }
 
 function appendNumber(num) {
     if (currentInput === '0' || currentInput === 'Error') {
         currentInput = num;
-    } else {
+    } else if (currentInput.length < 15) {
         currentInput += num;
     }
     updateDisplay();
@@ -90,7 +107,9 @@ function appendOperator(op) {
     }
     previousInput = parseFloat(currentInput);
     operator = op;
+    expression = `${previousInput} ${op}`;
     currentInput = '0';
+    updateDisplay();
 }
 
 function calculate() {
@@ -119,23 +138,31 @@ function calculate() {
                 break;
         }
         
-        currentInput = result.toString();
-        if (currentInput.length > 12) {
-            currentInput = parseFloat(currentInput).toExponential(6);
-        }
+        currentInput = formatResult(result);
     } catch (error) {
         currentInput = 'Error';
     }
     
+    expression = '';
     operator = null;
     previousInput = null;
     updateDisplay();
+}
+
+function formatResult(num) {
+    if (isNaN(num) || !isFinite(num)) return 'Error';
+    let result = num.toString();
+    if (result.length > 12) {
+        result = parseFloat(num).toExponential(6);
+    }
+    return result;
 }
 
 function clearDisplay() {
     currentInput = '0';
     operator = null;
     previousInput = null;
+    expression = '';
     updateDisplay();
 }
 
@@ -146,6 +173,80 @@ function deleteLast() {
         currentInput = '0';
     }
     updateDisplay();
+}
+
+function toggleSign() {
+    if (currentInput !== '0' && currentInput !== 'Error') {
+        currentInput = (parseFloat(currentInput) * -1).toString();
+        updateDisplay();
+    }
+}
+
+function scientificFunc(func) {
+    const num = parseFloat(currentInput);
+    let result;
+    
+    try {
+        switch(func) {
+            case 'sin':
+                result = Math.sin(num * Math.PI / 180);
+                break;
+            case 'cos':
+                result = Math.cos(num * Math.PI / 180);
+                break;
+            case 'tan':
+                result = Math.tan(num * Math.PI / 180);
+                break;
+            case 'log':
+                if (num <= 0) throw new Error('Invalid input');
+                result = Math.log10(num);
+                break;
+            case 'ln':
+                if (num <= 0) throw new Error('Invalid input');
+                result = Math.log(num);
+                break;
+            case 'sqrt':
+                if (num < 0) throw new Error('Invalid input');
+                result = Math.sqrt(num);
+                break;
+            case 'pow':
+                result = Math.pow(num, 2);
+                break;
+            case 'cube':
+                result = Math.pow(num, 3);
+                break;
+            case 'exp':
+                result = Math.exp(num);
+                break;
+            case 'abs':
+                result = Math.abs(num);
+                break;
+            case 'factorial':
+                if (num < 0 || !Number.isInteger(num)) throw new Error('Invalid input');
+                result = factorial(num);
+                break;
+            case 'inverse':
+                if (num === 0) throw new Error('Division by zero');
+                result = 1 / num;
+                break;
+        }
+        
+        currentInput = formatResult(result);
+    } catch (error) {
+        currentInput = 'Error';
+    }
+    
+    updateDisplay();
+}
+
+function factorial(n) {
+    if (n > 170) throw new Error('Number too large');
+    if (n === 0 || n === 1) return 1;
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
 }
 
 // Keyboard support

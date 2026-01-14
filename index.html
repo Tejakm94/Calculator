@@ -9,9 +9,35 @@
 <body>
     <div id="scene-container"></div>
     <div class="calculator">
+        <div class="header">
+            <h2>Scientific Calculator</h2>
+            <button class="mode-toggle" onclick="toggleMode()" id="modeBtn">Scientific</button>
+        </div>
         <div class="display-container">
+            <div class="expression" id="expression"></div>
             <div class="display" id="display">0</div>
         </div>
+        
+        <div class="scientific-panel" id="scientificPanel">
+            <button class="btn scientific" onclick="scientificFunc('sin')">sin</button>
+            <button class="btn scientific" onclick="scientificFunc('cos')">cos</button>
+            <button class="btn scientific" onclick="scientificFunc('tan')">tan</button>
+            <button class="btn scientific" onclick="scientificFunc('log')">log</button>
+            <button class="btn scientific" onclick="scientificFunc('ln')">ln</button>
+            
+            <button class="btn scientific" onclick="scientificFunc('sqrt')">√</button>
+            <button class="btn scientific" onclick="scientificFunc('pow')">x²</button>
+            <button class="btn scientific" onclick="scientificFunc('cube')">x³</button>
+            <button class="btn scientific" onclick="scientificFunc('exp')">eˣ</button>
+            <button class="btn scientific" onclick="scientificFunc('abs')">|x|</button>
+            
+            <button class="btn scientific" onclick="appendNumber('3.14159')">π</button>
+            <button class="btn scientific" onclick="appendNumber('2.71828')">e</button>
+            <button class="btn scientific" onclick="scientificFunc('factorial')">x!</button>
+            <button class="btn scientific" onclick="scientificFunc('inverse')">1/x</button>
+            <button class="btn scientific" onclick="toggleSign()">±</button>
+        </div>
+        
         <div class="buttons">
             <button class="btn function" onclick="clearDisplay()">C</button>
             <button class="btn function" onclick="deleteLast()">DEL</button>
